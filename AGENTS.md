@@ -90,6 +90,18 @@ prompt identity, token usage, failures, and cost. Resume only when data, prompt,
 model, and request identities match. Never put credentials or sensitive raw
 responses into tracked metadata. `.env` is ignored and is not loaded implicitly.
 
+## Structural upkeep
+
+When work turns up structure that breaks these conventions or makes the
+repository harder to navigate (fixed-depth paths, imports between experiment
+folders, shared code left inside an experiment, a flat folder past its grouping
+threshold, duplicated or stale docs, unindexed records), tell the user: name
+the locations and propose a fix, then ask before reorganizing. Do not fold
+unrequested moves into the current change. Make an approved reorganization its
+own commit. First check what pins paths or file hashes (receipts, launch
+gates, frozen contracts, resume commands); keep behavior unchanged and verify
+it with the tests or a matched rerun.
+
 ## Execution and monitoring
 
 Use the locked environment: `bash setup_dev.sh`; validate with `make check`.
