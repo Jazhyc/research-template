@@ -5,6 +5,7 @@ Stage: template scaffold; no research project or paid runs configured.
 ## Starting point
 
 - Read `start_here.md` and replace the research-program prompts.
+- `current.md` lists what is in force; it is empty until the first selection.
 - A CPU smoke experiment demonstrates config snapshots and run provenance.
 - No dataset, model, cloud account, or compute allocation has been selected.
 
@@ -25,12 +26,10 @@ Replace this guidance with the last verified state: date, relevant commits,
 completed work, exact checks and outcomes, retained evidence, blockers, and next
 commands. Keep this file short; link findings and decisions for the details.
 
-## Scaffold verification (2026-09-08)
+## Scaffold verification (2026-11-27)
 
-`bash setup_dev.sh`, `make check` (lint, formatting, 10 tests), and `make smoke`
-passed with Python 3.12.11. The smoke metric was the expected Brier score of
-0.25; local documentation links and shell syntax were checked. This session
-used `UV_CACHE_DIR=/tmp/research-template-uv-cache` because the default cache
-was read-only. The workspace's `.git` was an empty read-only directory, so no
-commit or remote publication was possible here. Recheck these facts in the new
+`bash setup_dev.sh`, `make check` (lint, formatting, 20 tests including the
+docs layout and repository-location checks) and `make smoke` passed with
+Python 3.12 and `UV_CACHE_DIR` set to a writable scratch directory. The smoke
+metric was the expected Brier score of 0.25. Recheck these facts in the new
 checkout and replace this template-specific handoff with project progress.

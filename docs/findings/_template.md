@@ -1,7 +1,12 @@
 # Finding title
 
-Date: TODO. Status: exploratory / replicated / superseded.
+Status: completed.
+Date: YYYY-MM-DD.
 Experiment: TODO. Run IDs and code revision: TODO.
+
+A finding records a completed measurement; it carries no "superseded" status.
+What the project currently believes lives in [current state](../current.md)
+and the decisions it links. Label exploratory analyses in the text.
 
 ## Observation
 

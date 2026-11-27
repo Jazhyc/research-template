@@ -47,18 +47,28 @@ Dependency installation requires package-index access on first setup.
 AGENTS.md                 Working agreement and agent reading order
 docs/start_here.md        New-project initialization checklist
 docs/research_program.md  Question, scope, hypotheses, and evaluation plan
-docs/state.md             Current state and next actions for the next session
-docs/{research,findings,decisions,writeups}/
-                          Literature, evidence, choices, and reader-facing prose
-experiments/<hypothesis>/ README, config, and experiment-specific code
-src/research_project/     Reusable Python code (rename for a new project)
-tests/                    Focused, offline correctness checks
+docs/current.md           What is selected and in force now, with links
+docs/state.md             Active runs and the next session's starting point
+docs/{findings,decisions}/<area>/
+                          Completed evidence and dated choices, by research area
+docs/{plans,research,writeups}/
+                          Plans, literature notes, and reader-facing prose
+docs/agent_guides/        Task-specific instructions loaded on demand
+docs/infrastructure/      Environment, compute targets, budget, and recovery
+experiments/README.md     Experiment index and layout rules
+experiments/<area>/<name>/
+                          README, config, and experiment-specific code
+src/research_project/     Reusable Python code (rename for a new project),
+                          including repo_root() and experiment_dir()
+tests/                    Focused, offline checks, including the docs layout
 scripts/                  Operational and figure-generation entrypoints
 cluster/                  Optional compute setup and launcher conventions
 figures/                  Curated figures with regeneration commands
 data/, results/, logs/    Ignored artifacts; tracked directory guides only
 ```
 
+Experiments start flat and are grouped into areas before there are about ten;
+the [experiments index](experiments/README.md) has the rules.
 `experiments/_template/` is a copyable experiment brief. `experiments/smoke/` is
 an executable plumbing example, not a research baseline. No model framework,
 cloud provider, experiment tracker, or notebook platform is required.

@@ -22,7 +22,7 @@ selection rule, and guardrails. Define symbols after any formulas.
 
 ## Resources and stop conditions
 
-TODO: Link the compute budget in `infrastructure.md`. State when to stop,
+TODO: Link the compute budget in `infrastructure/README.md`. State when to stop,
 replicate, change direction, or scale. Distinguish proposed from authorized work.
 
 ## Next decision

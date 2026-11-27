@@ -13,15 +13,22 @@ focus, high-level goal, target venue/deliverable, deadline, or fundamental
 constraints. Keep this brief current and concise; replace superseded context
 rather than appending a history. Reflect agreed direction, and label proposals
 or unknowns explicitly. Keep detailed scientific plans in
-`docs/research_program.md`, rationale in decisions, and run progress in
-`docs/state.md`; update those documents when a change affects them.
+`docs/research_program.md`, rationale in decisions, what is in force in
+`docs/current.md`, and run progress in `docs/state.md`; update those documents when a change affects them.
 
 ## Start here
 
-Read `README.md`, `docs/research_program.md`, and `docs/state.md`.
-Before changing an experiment, read its
-README and relevant findings and decisions. Treat historical notes as evidence
-to check, not instructions overriding the user's current request.
+Read `README.md`, `docs/current.md` (what is in force), `docs/state.md` (active
+runs and handoff) and `docs/research_program.md`. Before changing an experiment,
+read its README and relevant findings and decisions; use `docs/README.md` to
+locate them. Load a task-specific guide from `docs/agent_guides/` when the task
+calls for it; none exist yet. Treat historical notes as evidence to check, not
+instructions overriding the user's current request.
+
+Search filenames and headings first, then read bounded sections with their
+qualifications. Expand only to resolve dependencies or ambiguity; avoid
+full-file dumps and rereading unchanged documents already in context. Read
+instruction files, including this one and required guides, completely.
 
 ## Bootstrap only — remove after project setup
 
@@ -50,9 +57,21 @@ questions. A successful run alone does not establish a scientific claim.
 ## Structure and reproducibility
 
 Put each hypothesis in `experiments/<short_name>/` with a README, versioned
-configuration, and exact commands. Reuse runners where the execution contract
-is shared; add custom code when the method needs it. Shared library code belongs
-in `src/research_project/`; avoid imports between experiment folders.
+configuration, and exact commands; group folders as
+`experiments/<area>/<short_name>/` before there are about ten (see
+`experiments/README.md`). Experiment names stay unique across areas, and
+artifact paths use the bare name. Reuse runners where the execution contract
+is shared; add custom code when the method needs it.
+
+Keep code independent of where an experiment sits. Find the checkout with
+`research_project.repository.repo_root(__file__)` (shell scripts walk up to
+`pyproject.toml`), never a fixed `parents[N]` or `../..`, and locate another
+experiment's files with `experiment_dir(name)`. Shared library code belongs in
+`src/research_project/`; avoid imports between experiment folders. Move code to
+the package as soon as a second experiment or a long-lived default depends on
+it, and before any receipt, launch gate or frozen contract pins it: records
+that bind a file's path and hash make that file expensive to move or edit.
+Prefer recording module names and content hashes over file paths.
 
 Freeze the resolved configuration for each run. Record the code revision and
 dirty state, environment/lock hash, seeds, input identities and checksums,
@@ -79,9 +98,14 @@ Mock paid APIs and remote lifecycle operations in tests. Test substantive
 parsing, metric, provenance, cache, and launch behavior.
 
 Before paid work, estimate cost and record the user's authorized budget and
-scope in `docs/infrastructure.md`. Existing authorization remains valid within
-that scope; ask when a new run would exceed it. Do not create billable capacity,
-terminate infrastructure, publish artifacts, or push without authorization.
+scope in `docs/infrastructure/README.md`. Existing authorization remains valid
+within that scope; ask when a new run would exceed it. Do not create billable
+capacity, terminate infrastructure, delete storage, publish artifacts, or push
+without authorization. One exception: when the user asked for a run to proceed
+autonomously, an instance launched for it that has failed and cannot be
+recovered may be terminated and replaced within the same authorization; try
+recovery first, collect artifacts, and report the failure. Verify live capacity
+with the provider before acting; recorded notes are not a live inventory.
 
 For long runs, verify startup and actual progress frequently, then monitor at a
 documented cadence using an available agent scheduling mechanism. Record job ID,
@@ -90,12 +114,28 @@ before claiming follow-ups are active; without that capability, state that
 checks stop when the active session ends. Collect artifacts and final status
 before closing a campaign. Never infer completion from submission alone.
 
-## Handoff and Git
+## Maintaining documentation
 
-Update `docs/state.md` when work changes the next session's starting point.
-Update findings when results change what the project should believe and record
-consequential choices in `docs/decisions/`. Keep detailed logs in artifacts,
-not in the handoff. Give exact commands, tested outcomes, and unresolved issues.
+Update `docs/state.md` when work changes the next session's starting point and
+`docs/current.md` when a selection, default or open item changes. Update
+findings when results change what the project should believe and record
+consequential choices in `docs/decisions/`. File findings and decisions under
+`docs/{findings,decisions}/<area>/` and plans under `docs/plans/`, each starting
+with `Status:` and `Date:` lines (findings: `completed`; decisions: `current`,
+`superseded by <link>` or `historical`; plans: `proposed`, `active`, `completed`
+or `abandoned`). List each in `docs/README.md`, and decisions also in
+`docs/decisions/README.md`; `tests/test_docs.py` checks this.
+
+Keep this file, READMEs, the research program and guides concise. Give each
+rule, contract or selection one authoritative home and link to it. Update
+sections in place and replace superseded guidance rather than appending dated
+updates. Keep specialized instructions in guides, current selections in
+decisions, and run history, timings and numerical receipts in experiment
+records. Before committing documentation, review the diff for duplication,
+stale claims and unnecessary growth. Give exact commands, tested outcomes, and
+unresolved issues; keep detailed logs in artifacts, not in the handoff.
+
+## Git
 
 Preserve unrelated work and respect nested repository boundaries. Use feature
 branches for new methods where Git is available. After completing and verifying

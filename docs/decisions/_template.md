@@ -1,6 +1,7 @@
 # Decision title
 
-Date: TODO. Status: proposed / adopted / superseded.
+Status: current.
+Date: YYYY-MM-DD.
 
 ## Context and evidence
 
@@ -13,4 +14,5 @@ Chosen option, alternatives considered, and why this choice fits the evidence.
 ## Consequences and reconsideration
 
 Tradeoffs, affected experiments/contracts, and evidence that would change this
-decision. Link replacement decisions rather than erasing historical rationale.
+decision. When replaced, set `Status: superseded by [Title](link).` and keep
+the rationale.

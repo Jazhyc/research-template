@@ -15,20 +15,23 @@
    owner before publishing.
 3. Record data access, provenance, and retention in `data/README.md`. Record
    hardware, commands, cost limits, and existing authorization in
-   `infrastructure.md`. Add required dependencies with `uv add` and regenerate
+   `infrastructure/README.md`. Add required dependencies with `uv add` and regenerate
    the lock when package metadata changes. Verify `bash setup_dev.sh` and
    `make check`.
 4. Run `make smoke` to verify the scaffold. Copy `experiments/_template/` to a
-   meaningful hypothesis directory, replace the prompts, add its config and
-   entrypoint, and implement a bounded baseline. Keep the smoke example until
+   meaningful hypothesis directory, list it in `experiments/README.md`,
+   replace the prompts, add its config and entrypoint, and implement a bounded
+   baseline. Locate files with `repo_root(__file__)` and `experiment_dir(name)`. Keep the smoke example until
    the real baseline covers its plumbing or remove it and update the Makefile.
 5. Validate the actual data path and metrics before scaling. Write exact launch,
    status, recovery, and summarization commands in the experiment README. Add
    cluster launchers only when a target has been established. Paid execution
    must stay within the user's recorded authorization.
 6. Leave `state.md` with completed work, run/artifact locations, checks performed,
-   outstanding choices, and next commands. Update the docs index when adding
-   findings or decisions.
+   outstanding choices, and next commands. Record selections in `current.md`.
+   File findings and decisions under an area folder, list them in the docs
+   index (and decisions in `decisions/README.md`), and keep `make check` green:
+   it checks those indexes, headers, and links.
 7. Finish bootstrap cleanup in the initialized project: delete
    `docs/template_design.md` and this file (`docs/start_here.md`), and remove
    the entire **Bootstrap only** section from `AGENTS.md`. Rewrite the root

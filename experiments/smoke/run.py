@@ -7,9 +7,10 @@ import random
 import time
 from pathlib import Path
 
+from research_project.repository import repo_root
 from research_project.runs import create_run, sha256_file, timestamp, write_json
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = repo_root(__file__)
 
 
 def validate_config(config: dict) -> None:
